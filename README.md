@@ -10,10 +10,9 @@ A browser arcade by Bobby Fajar Christian: a 25-level platformer through Indones
 
 - **Bob’s Adventure** — the featured platformer, with 25 levels inspired by Ubud’s rice terraces, Merapi, Raja Ampat, Kalimantan, and Papua.
 - **An A–Z shelf of games** — 26 short, original games with distinct pixel scenes, palettes, and controls.
-- **A direct route to Limaraya** — the main feature links to [Limaraya.com](https://limaraya.com/), Bobby’s home for music and stories.
-- **Personal links** — find Bobby on GitHub, Instagram, Threads, LinkedIn, and YouTube.
 
-Play in the browser without an account or download. The page scrolls naturally on desktop and mobile, includes keyboard and on-screen controls, supports light and dark themes, and respects the reduced-motion setting.
+<details>
+<summary><strong>Explore all 26 A–Z games</strong></summary>
 
 ## The A-Z games
 
@@ -48,6 +47,8 @@ Play in the browser without an account or download. The page scrolls naturally o
 
 The game names, settings, and artwork are original to this site. The arcade borrows the pick-up-and-play spirit of handheld games while running as a browser experience; it does not emulate Nintendo hardware or use Nintendo branding.
 
+</details>
+
 ## Design and access
 
 The site uses a warm paper background with cobalt, coral, mint, and yellow accents. Each game has its own palette and pixel-art scene. Theme selection follows the device preference on first visit and is saved in browser storage when available. Keyboard and on-screen controls provide ways to play, and the interface honors reduced-motion preferences.
@@ -75,12 +76,24 @@ Create the production build with:
 npm run build
 ```
 
-The static output is written to `dist/`. Push to `main` to trigger the **one** connected Cloudflare Workers Build. There are no GitHub Actions deploy workflows. The intended production URL is [arcade.limaraya.com](https://arcade.limaraya.com/); confirm the Worker and custom domain are active in Cloudflare before retiring the old live GitHub Pages site.
+The static output is written to `dist/`. Use the deployment configuration below.
 
-## Cloudflare Workers Builds
+## Deployment
 
-Configure a single Worker named `bobby-pocket-arcade` for repository `bobbyfch/bobbyfch.github.io` with production branch `main`, root `/`, build command `npm run build`, deploy command `npx wrangler deploy`, and Node.js 24. The checked-in `wrangler.jsonc` serves `dist/` and maps the intended custom domain `arcade.limaraya.com`. Do not create a duplicate Worker or an additional GitHub Actions deploy runner. Turn GitHub Pages off in repository settings only after a verified successful Worker deployment.
+Use one Cloudflare Workers Builds connection; GitHub is source control only.
 
+| Setting | Value |
+| --- | --- |
+| Worker | `bobby-pocket-arcade` |
+| Repository | `bobbyfch/bobbyfch.github.io` |
+| Branch / root | `main` / `/` |
+| Node | 24 |
+| Build | `npm run build` |
+| Deploy | `npx wrangler deploy` |
+| Assets | `dist/` |
+| Intended domain | `arcade.limaraya.com` |
+
+The checked-in `wrangler.jsonc` owns the route configuration. Verify the Worker and custom domain before retiring any old GitHub Pages site; do not create another Worker, deploy workflow or manual production pipeline.
 
 ## Project map
 
