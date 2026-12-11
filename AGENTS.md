@@ -1,14 +1,16 @@
 # Repository workflow
 
+Maintain one active document per responsibility. Integrate revisions into the owning section, link from the README and keep version history in Git; do not add append-only competing instructions.
+
 - `main` is the only routine development and production branch. Work directly on `main`; do not create Codex, AI, feature, preview, temporary branches, pull requests or extra worktrees unless the owner explicitly asks.
 - This static Astro website deploys exclusively through Cloudflare Workers Builds. GitHub is source control, not a deployment host. Never reintroduce GitHub Pages or GitHub Actions deploy workflows.
 - Before configuring Cloudflare, verify whether Worker `bobby-pocket-arcade` exists; connect the existing one instead of creating a duplicate. Intended custom domain: `arcade.limaraya.com`.
 - Build command: `npm run build`; deploy command: `npx wrangler deploy`; Node.js 24; production branch `main`.
 - Run `npm ci && npm run build` locally before committing. Do not run another production deploy manually when Workers Builds is connected.
 
-## Apple-first UI/UX execution contract — 18 Nov 2026
+## Apple-first UI/UX execution contract
 
-### Mandatory flow-first UX contract (Apple HIG Patterns)
+### Flow-first UX (Apple HIG Patterns)
 
 Before implementing or refactoring any nontrivial UI interaction, identify: user goal and entry points; successful task path; alternate/error/offline/permission cases; Back/Cancel/Undo/Retry; loading/progress feedback; state ownership and data persistence; responsive navigation and focus restoration; keyboard/screen reader/TV remote equivalents; and observable success. Choose navigation/modal controls by **Apple HIG Patterns** and platform-native behavior, not visual resemblance. For small changes, use a one-line flow check rather than unnecessary diagrams. Test real interaction paths and report PASS/FAIL/NOT TESTED, not just screenshots. Follow section **03A — Flow Architecture** of the same [single Apple-first master standard](https://docs.google.com/document/d/1w-1h4fe4ttDmoWW9jMSWBS9QkA6nqgTRSsr1nOLGAGA/edit); no new companion documents or UI frameworks are required.
 
