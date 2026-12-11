@@ -1,10 +1,12 @@
-# Bobby Fajar Christian — Pocket Arcade
+# Pocket Arcade
 
-A small corner of the web for a longer adventure or a quick round. Explore **Bob’s Adventure**, a 25-level platform game set across Indonesian landscapes, then pick from **26 original arcade games**. When you’re done, head to [Limaraya.com](https://limaraya.com/) for Bobby’s music and stories.
+**A quick round or a longer adventure.**
 
-**[Play the arcade](https://arcade.limaraya.com/)** · **[Visit Limaraya.com](https://limaraya.com/)**
+A browser arcade by Bobby Fajar Christian: a 25-level platformer through Indonesian landscapes and 26 original short games. Play with a keyboard or touch controls; no account or installation required.
 
-## Inside the arcade
+**[Arcade](https://arcade.limaraya.com/)** · [Run locally](#run-locally) · [Game catalogue](#the-az-games) · [Limaraya](https://limaraya.com/)
+
+## Choose your game
 
 - **Bob’s Adventure** — the featured platformer, with 25 levels inspired by Ubud’s rice terraces, Merapi, Raja Ampat, Kalimantan, and Papua.
 - **An A–Z shelf of games** — 26 short, original games with distinct pixel scenes, palettes, and controls.
@@ -13,7 +15,7 @@ A small corner of the web for a longer adventure or a quick round. Explore **Bob
 
 Play in the browser without an account or download. The page scrolls naturally on desktop and mobile, includes keyboard and on-screen controls, supports light and dark themes, and respects the reduced-motion setting.
 
-## The A–Z games
+## The A-Z games
 
 | Letter | Game | Style |
 | --- | --- | --- |
