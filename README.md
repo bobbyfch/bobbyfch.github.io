@@ -1,6 +1,6 @@
 # Pocket Arcade
 
-**[Play in your browser](https://arcade.limaraya.com/)** · [Run locally](#run-locally)
+**[Play in your browser](https://arcade.limaraya.com/)** · [GitHub Pages mirror](https://bobbyfch.github.io/) · [Run locally](#run-locally)
 
 A browser arcade by Bobby Fajar Christian. Play with a keyboard or touch controls; no account or installation needed.
 
