@@ -1,30 +1,21 @@
-# Repository workflow
+# Pocket Arcade maintenance
 
-Maintain one active document per responsibility. Integrate revisions into the owning section, link from the README and keep version history in Git; do not add append-only competing instructions.
+- `main` is the routine development and production branch. No branches, pull requests or worktrees unless explicitly requested.
+- Keep [README.md](README.md) and [catalogue](src/games/catalog.ts) aligned. Keep historical edits in Git rather than adding competing instructions.
+- Preserve the existing Astro and Phaser implementation. Test keyboard, touch, pause, restart, reduced motion and load performance. Run `npm ci && npm run build` before committing.
 
-- `main` is the only routine development and production branch. Work directly on `main`; do not create Codex, AI, feature, preview, temporary branches, pull requests or extra worktrees unless the owner explicitly asks.
-- This static Astro website deploys exclusively through Cloudflare Workers Builds. GitHub is source control, not a deployment host. Never reintroduce GitHub Pages or GitHub Actions deploy workflows.
-- Before configuring Cloudflare, verify whether Worker `bobby-pocket-arcade` exists; connect the existing one instead of creating a duplicate. Intended custom domain: `arcade.limaraya.com`.
-- Build command: `npm run build`; deploy command: `npx wrangler deploy`; Node.js 24; production branch `main`.
-- Run `npm ci && npm run build` locally before committing. Do not run another production deploy manually when Workers Builds is connected.
+## Deployment ownership
 
-## Apple-first UI/UX execution contract
+Cloudflare Workers Builds is the primary deployment: existing Worker `bobby-pocket-arcade`, domain `arcade.limaraya.com`, Node.js 24, repository root and branch `main`. Use `npm run build` for the build and `npx wrangler deploy` for the configured deployment. Do not run another production deploy manually while Workers Builds is connected. Preserve the existing GitHub Pages fallback; do not add parallel workflows or create another publisher.
 
-### Flow-first UX (Apple HIG Patterns)
+## Interaction changes
 
-Before implementing or refactoring any nontrivial UI interaction, identify: user goal and entry points; successful task path; alternate/error/offline/permission cases; Back/Cancel/Undo/Retry; loading/progress feedback; state ownership and data persistence; responsive navigation and focus restoration; keyboard/screen reader/TV remote equivalents; and observable success. Choose navigation/modal controls by **Apple HIG Patterns** and platform-native behavior, not visual resemblance. For small changes, use a one-line flow check rather than unnecessary diagrams. Test real interaction paths and report PASS/FAIL/NOT TESTED, not just screenshots. Follow section **03A — Flow Architecture** of the same [single Apple-first master standard](https://docs.google.com/document/d/1w-1h4fe4ttDmoWW9jMSWBS9QkA6nqgTRSsr1nOLGAGA/edit); no new companion documents or UI frameworks are required.
+Use Apple HIG for interaction semantics, with the web’s native conventions and the project’s existing tokens. Stay with existing controls and accessible primitives. An explicit product direction overrides this default.
 
+- Map the entry point, success path, errors, loading, Back/Cancel/Undo/Retry, state ownership, persistence and focus restoration before changing a flow. Use a one-line check for small changes.
+- Choose controls by function: link for destinations, button for actions, switch for immediate booleans, segmented control for a few modes, picker for many options, slider for continuous values, stepper for bounded counts, sidebar/tab for destinations, toolbar for contextual commands, sheet for a temporary task and alert for a critical decision.
+- Favor one-column phone layouts, split views only when justified, and visible focus for keyboard or TV remote. Preserve orientation, safe areas, language and text scaling.
+- Use semantic tokens. Translucent chrome is optional and needs a solid high-contrast/reduced-transparency fallback; avoid nested glass. Use only licensed assets.
+- Verify the affected paths on applicable sizes, input methods, themes, high contrast, reduced motion, large text, keyboard and assistive technology, permissions, loading/offline states and meaningful recovery. Record PASS/FAIL/NOT TESTED; do not claim design or accessibility certification.
 
-Apply **Apple Human Interface Guidelines (HIG)** as the default grammar for every UI, navigation, layout, component and responsive task, without asking the owner to re-explain shapes, switches or layout. Keep existing branding, architecture, accessibility, security and native platform OS conventions. User's explicit different UI direction overrides this default for that task.
-
-- First inspect existing repo controls, CSS tokens, SDK, navigation, tests and constraints. Prefer reuse over new general UI kits.
-- Control semantics: destinations → tab/sidebar; contextual commands → toolbar; boolean immediate setting → switch; few exclusive local modes → segmented; many choices → picker; continuous value → slider; bounded count → stepper; temporary task → sheet; critical prompt → alert. Distinguish button action from link navigation.
-- Adaptive: phone usually 1-column/content-first; tablet/sidebar or list-detail only when room and task justify; desktop multi-pane for genuine workflow needs; TV remote D-pad with visible focus. Preserve resize/orientation/keyboard/back/URL, safe-area, localization and font scaling.
-- Semantic design tokens and coherent text/spacing/shape/icons; Liquid Glass only purposeful navigation/control chrome, with opaque/reduced transparency fallback. No glass-on-glass; don't ship proprietary SF assets on web/Android without license.
-- Use platform's existing UI implementation (native HTML/CSS, React accessible primitive, Kotlin/Compose, etc.). Google Material 3 Expressive, Fluent 2, Spectrum 2 and Primer are the **only backup design guidelines** and require reasoned platform/task exceptions.
-- QA changed screens across supported mobile/tablet/desktop/TV sizes, dark/light/high contrast, large type/zoom, reduced motion, touch/keyboard/TalkBack/remote, focus, disabled/loading/error/offline, settings persistence and meaningful recovery. Record PASS/FAIL/NOT TESTED accurately; don't claim Apple HIG certification.
-- Preserve all existing main-branch/deployment policies. Documentation changes should not introduce parallel deploy pathways, workflows, new branch policy or dependencies.
-
-Canonical UI/UX source of truth (one document only): [Apple-First UI/UX MASTER STANDARD](https://docs.google.com/document/d/1w-1h4fe4ttDmoWW9jMSWBS9QkA6nqgTRSsr1nOLGAGA/edit). Google Drive may not be available to every agent: apply the local contract above, and do not treat the previous five-document structure as active.
-
-This is a static browser UI: mobile/tablet/desktop navigation, focus and performance; preserve existing Astro and Workers Builds setup. Use the current app's actual product identity.
+Use Material 3 Expressive, Fluent 2, Spectrum 2 or Primer only for a reasoned platform or task exception.
