@@ -13,7 +13,7 @@ Each game has its own pixel-art scene and palette. The site follows your deviceâ
 
 ## Run locally
 
-Requires Node.js 24 and npm. Astro builds the site; Phaser loads when you start playing.
+Requires Node.js 24 and npm. Astro builds the site; Phaser 4 handles 2D games and loads when you start playing. TypeScript and Tailwind support the site; use Phaser or lightweight Canvas for new 2D games, not a new framework by default. Test keyboard, touch, restart, pause and reduced motion.
 
 ```sh
 npm ci
@@ -24,4 +24,4 @@ Run `npm run build` to generate `dist/`, then `npm run preview` to try that buil
 
 ## Deployment
 
-Cloudflare Workers Builds deploys `main` from the repository root. Build with `npm run build`, then deploy with `npx wrangler deploy`. [wrangler.jsonc](wrangler.jsonc) defines the Worker, static assets, and custom domain. GitHub is source control only.
+Cloudflare Workers Builds deploys `main` from the repository root. Build with `npm run build`, then deploy with `npx wrangler deploy`. [wrangler.jsonc](wrangler.jsonc) defines the Worker, static assets, and custom domain. The GitHub Pages mirror remains a fallback; Cloudflare Workers Builds is the primary deployment. Do not introduce another production publisher.
