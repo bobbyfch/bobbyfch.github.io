@@ -19,3 +19,7 @@ Use Apple HIG for interaction semantics, with the web’s native conventions and
 - Verify the affected paths on applicable sizes, input methods, themes, high contrast, reduced motion, large text, keyboard and assistive technology, permissions, loading/offline states and meaningful recovery. Record PASS/FAIL/NOT TESTED; do not claim design or accessibility certification.
 
 Use Material 3 Expressive, Fluent 2, Spectrum 2 or Primer only for a reasoned platform or task exception.
+
+## Dependency security
+
+Use Node LTS security patches, `npm ci`, `npm run security:deps` and `npm run build`. Keep the lockfile in sync, validate exact advisory ranges, and do not expose the development server by default. Never use unreviewed force upgrades or a new hosting service merely to run CI. Preserve verified deployment ownership and report untested live runtime behavior.
