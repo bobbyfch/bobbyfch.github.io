@@ -7,16 +7,22 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "security:deps": "npm audit --audit-level=high"
   },
   "dependencies": {
     "@lucide/astro": "^1.59.0",
     "@tailwindcss/vite": "4.3.3",
-    "astro": "^7.4.0",
+    "astro": "7.5.2",
     "phaser": "4.2.1",
     "tailwindcss": "4.3.3"
   },
   "devDependencies": {
     "simple-icons": "16.35.0"
+  },
+  "overrides": {
+    "vite@8": "8.4.4",
+    "undici@7": "7.30.4",
+    "undici@8": "8.14.1"
   }
 }
